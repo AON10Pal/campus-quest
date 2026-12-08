@@ -1,5 +1,17 @@
 "use strict";
+let savedIds = [];
 
+function saveEvent(id) {
+  if (!savedIds.includes(id)) {   // this stops duplicates
+    savedIds.push(id);
+  }
+  updatePage();
+}
+
+function removeEvent(id) {
+  savedIds = savedIds.filter((savedId) => savedId !== id);
+  updatePage();
+}
 // STARTER: This code connects data → JavaScript → HTML → CSS.
 // Read it before adding features. README.md explains each project milestone.
 const eventGrid = document.querySelector("#event-grid");
@@ -42,8 +54,19 @@ function createEventCard(event) {
   const details = document.createElement("p");
   details.className = "event-details";
   details.textContent = `${event.time} · ${event.location} · ${event.points} quest points`;
+  const isSaved = savedIds.includes(event.id);
 
-  card.append(category, title, description, details);
+const button = document.createElement("button");
+button.type = "button";
+button.textContent = isSaved ? "Remove from schedule" : "Save to schedule";
+button.addEventListener("click", () => {
+  if (savedIds.includes(event.id)) {
+    removeEvent(event.id);
+  } else {
+    saveEvent(event.id);
+  }
+});
+  card.append(category, title, description, details, button);
   return card;
 }
 
@@ -59,8 +82,39 @@ function renderEvents(events) {
   // TASK: Provide a helpful empty state when events.length is zero.
 }
 
-renderEvents(starterEvents);
+function updatePage() {
+  filterEvents();    // redraws the cards using his Day 4 filters
+  renderSchedule();  // redraws My Schedule (Step 4)
+}
+function renderSchedule() {
+  const scheduleList = document.querySelector("#schedule-list");
+  const schedulePoints = document.querySelector("#schedule-points");
 
+  const savedEvents = starterEvents.filter((event) =>
+    savedIds.includes(event.id)
+  );
+   scheduleList.replaceChildren();
+  savedEvents.forEach((event) => {
+  const item = document.createElement("p");
+  item.textContent = event.title;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Remove";
+  button.addEventListener("click", () => {
+    removeEvent(event.id);
+  });
+
+  item.append(button);
+  scheduleList.append(item);
+});
+const totalPoints = savedEvents.reduce(
+  (total, event) => total + event.points,
+  0
+);
+schedulePoints.textContent = `Total quest points: ${totalPoints}`;
+}
+updatePage();
 // YOUR MISSIONS (see README.md for hints and acceptance checks):
 // 1. Search + category filtering, working together.
 // 2. Save/remove event ids and render My Schedule + total quest points.
