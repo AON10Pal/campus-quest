@@ -44,7 +44,6 @@ function createEventCard(event) {
   details.textContent = `${event.time} · ${event.location} · ${event.points} quest points`;
 
   card.append(category, title, description, details);
-  // TASK: Add a real button to save/remove this event using its stable id.
   return card;
 }
 
