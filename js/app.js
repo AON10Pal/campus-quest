@@ -1,15 +1,51 @@
 "use strict";
+
+const STORAGE_KEY = "campusQuest.schedule.v1";
 let savedIds = [];
 
-function saveEvent(id) {
-  if (!savedIds.includes(id)) {   // this stops duplicates
-    savedIds.push(id);
+function loadSchedule() {
+  try {
+    const storedIds = localStorage.getItem(STORAGE_KEY);
+  if (storedIds === null) {
+     return;
+    }
+
+    const parsedIds = JSON.parse(storedIds);
+
+    if (!Array.isArray(parsedIds)) {
+      return;
+    }
+
+    const validIds = parsedIds.filter((id, index) =>
+      starterEvents.some((event) => event.id === id) &&
+      parsedIds.indexOf(id) === index
+    );
+
+    savedIds = validIds;
+
+  } catch (error) {
+    console.error("Could not load saved schedule:", error);
+    savedIds = [];
   }
-  updatePage();
 }
 
+function saveSchedule() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds));
+  } catch (error) {
+    console.error("Could not save schedule:", error);
+  }
+}
+function saveEvent(id) {
+  if (!savedIds.includes(id)) {
+    savedIds.push(id);
+  }
+  saveSchedule();
+  updatePage();
+}
 function removeEvent(id) {
   savedIds = savedIds.filter((savedId) => savedId !== id);
+  saveSchedule();
   updatePage();
 }
 // STARTER: This code connects data → JavaScript → HTML → CSS.
@@ -18,6 +54,14 @@ const eventGrid = document.querySelector("#event-grid");
 const resultCount = document.querySelector("#result-count");
 const categoryFilter = document.querySelector("#category-filter");
 const eventSearch = document.querySelector("#event-search");
+const clearScheduleButton = document.querySelector("#clear-schedule");
+
+clearScheduleButton.addEventListener("click", () => {
+  savedIds = [];
+  saveSchedule();
+  updatePage();
+});
+
 function filterEvents() {
   const searchTerm = eventSearch.value.trim().toLowerCase();
   const selectedCategory = categoryFilter.value;
@@ -114,6 +158,7 @@ const totalPoints = savedEvents.reduce(
 );
 schedulePoints.textContent = `Total quest points: ${totalPoints}`;
 }
+loadSchedule();
 updatePage();
 // YOUR MISSIONS (see README.md for hints and acceptance checks):
 // 1. Search + category filtering, working together.
