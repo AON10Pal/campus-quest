@@ -61,7 +61,56 @@
     <section id="proposals" aria-labelledby="proposals-title">
   <h2 id="proposals-title">Propose an Event</h2>
   <p>Have an idea for our festival? Share your own cultural activity!</p>
-  <p>Our event proposal form will be available here.</p>
+  <p>Custom proposals are temporary and will disappear when you refresh the page.</p>
+  <h3> Your Proposals</h3>
+  <form id="event-proposal-form">
+<label for="proposal-title">Event title</label>
+<input id="proposal-title"
+       name="title"
+       type="text"
+       maxlength="60" required
+>
+<br>
+<br>
+<label for="proposal-description">Description</label>
+    <textarea
+      id="proposal-description"
+      name="description"
+      maxlength="200"
+      required
+    ></textarea>
+<br>
+<br>
+<label for="proposal-category">Category</label>
+    <select id="proposal-category" name="category" required>
+      <option value="" disabled selected>Select a category</option>
+      <option value="Tech">Tech</option>
+      <option value="Arts">Arts</option>
+      <option value="Sports">Sports</option>
+      <option value="Community">Community</option>
+    </select>
+<br>
+<br>
+<label for="proposal-time">Time</label>
+    <input
+    id="proposal-time"
+    type="time"
+    name="time"
+>
+<br>
+<br>
+<label for="proposal-location">Location</label>
+   <input
+    id="proposal-location"
+    name="location"
+    type="text"
+    maxlength="60" required
+>
+<br>
+<br>
+<button type="submit">Submit event proposal</button>
+<p id="proposal-feedback" role="status" aria-live="polite"></p>
+  </form>
 </section>
   </main>
   <footer class="container footer">
