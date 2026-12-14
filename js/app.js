@@ -68,17 +68,28 @@ const time = document.querySelector("#proposal-time").value;
 const location = document.querySelector("#proposal-location").value.trim();
 const validCategories = ["Tech", "Arts", "Sports", "Community"];
 
-if (
-  !title ||
-  !description ||
-  !location ||
-  !validCategories.includes(category) ||
-  !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time) ||
-  title.length > 60 ||
-  description.length > 200 ||
-  location.length > 60
-) {
-  proposalFeedback.textContent = "Please check all fields. Make sure your text is within the character limits and your time is valid.";
+let errorMessage = "";
+
+if (!title) {
+  errorMessage = "Please enter an event title.";
+} else if (title.length > 60) {
+  errorMessage = "Your event title must be 60 characters or fewer.";
+} else if (!description) {
+  errorMessage = "Please enter a description.";
+} else if (description.length > 200) {
+  errorMessage = "Your description must be 200 characters or fewer.";
+} else if (!validCategories.includes(category)) {
+  errorMessage = "Please choose a category: Tech, Arts, Sports or Community.";
+} else if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+  errorMessage = "Please choose a time for your event.";
+} else if (!location) {
+  errorMessage = "Please enter a location.";
+} else if (location.length > 60) {
+  errorMessage = "Your location must be 60 characters or fewer.";
+}
+
+if (errorMessage) {
+  proposalFeedback.textContent = errorMessage;
   return;
 }
 const newEvent = {
