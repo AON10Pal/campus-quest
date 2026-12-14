@@ -2,6 +2,7 @@
 
 const STORAGE_KEY = "campusQuest.schedule.v1";
 let savedIds = [];
+let allEvents = [...starterEvents];
 
 function loadSchedule() {
   try {
@@ -17,7 +18,7 @@ function loadSchedule() {
     }
 
     const validIds = parsedIds.filter((id, index) =>
-      starterEvents.some((event) => event.id === id) &&
+     allEvents.some((event) => event.id === id) &&
       parsedIds.indexOf(id) === index
     );
 
@@ -55,6 +56,58 @@ const resultCount = document.querySelector("#result-count");
 const categoryFilter = document.querySelector("#category-filter");
 const eventSearch = document.querySelector("#event-search");
 const clearScheduleButton = document.querySelector("#clear-schedule");
+const proposalForm = document.querySelector("#event-proposal-form");
+const proposalFeedback = document.querySelector("#proposal-feedback");
+
+proposalForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const title = document.querySelector("#proposal-title").value.trim();
+const description = document.querySelector("#proposal-description").value.trim();
+const category = document.querySelector("#proposal-category").value;
+const time = document.querySelector("#proposal-time").value;
+const location = document.querySelector("#proposal-location").value.trim();
+const validCategories = ["Tech", "Arts", "Sports", "Community"];
+
+let errorMessage = "";
+
+if (!title) {
+  errorMessage = "Please enter an event title.";
+} else if (title.length > 60) {
+  errorMessage = "Your event title must be 60 characters or fewer.";
+} else if (!description) {
+  errorMessage = "Please enter a description.";
+} else if (description.length > 200) {
+  errorMessage = "Your description must be 200 characters or fewer.";
+} else if (!validCategories.includes(category)) {
+  errorMessage = "Please choose a category: Tech, Arts, Sports or Community.";
+} else if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+  errorMessage = "Please choose a time for your event.";
+} else if (!location) {
+  errorMessage = "Please enter a location.";
+} else if (location.length > 60) {
+  errorMessage = "Your location must be 60 characters or fewer.";
+}
+
+if (errorMessage) {
+  proposalFeedback.textContent = errorMessage;
+  return;
+}
+const newEvent = {
+  id: `proposal-${Date.now()}`,
+  title: title,
+  description: description,
+  category: category,
+  time: time,
+  location: location,
+  points: 10
+};
+allEvents.push(newEvent);
+updatePage();
+
+proposalFeedback.textContent = "Your event has been added successfully!";
+
+proposalForm.reset();
+});
 
 clearScheduleButton.addEventListener("click", () => {
   savedIds = [];
@@ -66,7 +119,7 @@ function filterEvents() {
   const searchTerm = eventSearch.value.trim().toLowerCase();
   const selectedCategory = categoryFilter.value;
 
-  const filteredEvents = starterEvents.filter((event) => {
+ const filteredEvents = allEvents.filter((event) => {
     const matchesSearch =
       event.title.toLowerCase().includes(searchTerm) ||
       event.description.toLowerCase().includes(searchTerm);
@@ -134,7 +187,7 @@ function renderSchedule() {
   const scheduleList = document.querySelector("#schedule-list");
   const schedulePoints = document.querySelector("#schedule-points");
 
-  const savedEvents = starterEvents.filter((event) =>
+ const savedEvents = allEvents.filter((event) =>
     savedIds.includes(event.id)
   );
    scheduleList.replaceChildren();
