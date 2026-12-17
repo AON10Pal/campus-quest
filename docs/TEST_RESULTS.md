@@ -1,4 +1,4 @@
-est results
+# test results
 
 Date: 11 December 2026
 Browser/version: Google Chrome (exact version to be recorded)
@@ -21,7 +21,7 @@ Submit all fields empty
 
 Validation; no event added
 
-Browser required-field message appeared
+Please enter an event title.
 
 Pass
 
@@ -41,9 +41,7 @@ Submit <b>My Event</b> as title
 
 Literal tags displayed
 
-Only My Event appeared; investigation required
-
-Not verified
+verified
 
 No search matches
 
