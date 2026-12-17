@@ -1,5 +1,69 @@
 # Campus Quest: Build Your School Festival
 
+My Finished Project – Campus Quest
+
+About the project
+
+Campus Quest is an interactive school festival planner built around the theme A World of Traditions: Celebrating Global Cultures.
+
+It helps visitors explore fictional cultural celebrations, discover activities they are interested in, and create their own festival schedule.
+
+Features
+
+Browse fictional festival events across different categories.
+
+Search for events and filter them by category simultaneously.
+
+Save events to My Schedule and remove them when no longer needed.
+
+Earn quest points based on saved events.
+
+Keep saved events after refreshing the page using localStorage.
+
+Submit fictional event proposals through a validated form.
+
+Use a responsive layout on mobile and desktop.
+
+Navigate the website using a keyboard.
+
+How to run the project
+
+Download or clone the repository.
+
+Open the campus-quest folder.
+
+Open a terminal in the project folder.
+
+Run py -m http.server 8000 if Python is installed.
+
+Open http://localhost:8000 in your browser.
+
+Alternatively, open index.html directly in a browser. A local server is recommended for more predictable localStorage behaviour.
+
+Screenshots
+
+Desktop view
+
+
+
+Mobile view
+
+
+
+Known limitations
+
+The project uses fictional festival information.
+
+Saved schedules are stored in the browser and do not synchronise between devices or users.
+
+There is no login system, database, or online booking service.
+
+Event proposals are not submitted to a server or shared with other visitors.
+
+The project is not deployed online; it runs locally in a browser.
+
+
+
 **Your mission:** build a festival planner that a classmate would actually enjoy using. Discover fictional events, search for your interests, save a personal schedule, earn quest points, and propose your own activity. Finish with a website you can demonstrate and a GitHub contribution history you can explain.
 
 **Duration:** two weeks · **Pace:** ten sessions of 60–90 minutes · **Level:** high school intermediate with basic HTML/CSS exposure. Allow extra time if JavaScript is new. Use the weekend for catching up, not extra required features.
